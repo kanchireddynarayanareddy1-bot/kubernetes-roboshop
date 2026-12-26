@@ -38,4 +38,4 @@ spec:
   ports:
     protocol: tcp
     port: 8080
-    target: 8080
+    targetPort: 8080
