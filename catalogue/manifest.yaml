@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalouge
+  namespace: roboshop
+  labels:
+    project: roboshop
+    environment: dev
+    tier: backend
+spec:
+    replicas: 2
+    selector: 
+      matchlables:
+        project: roboshop
+        environment: dev
+        tier: backend
+    template:
+      metadata:
+        labels:
+          project: roboshop
+          environment: dev
+          tier: backend
+      spec:
+        containers:
+        - name: catalouge
+          image: narayanareddy2026/catalouge
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalouge
+  namespace: roboshop
+spec:
+  selector:
+      project: roboshop
+      environment: dev
+      tier: backend
+  ports:
+    protocol: tcp
+    port: 8080
+    target: 8080
