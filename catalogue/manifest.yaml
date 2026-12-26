@@ -10,7 +10,7 @@ metadata:
 spec:
     replicas: 2
     selector: 
-      matchlables:
+      matchLabels:
         project: roboshop
         environment: dev
         tier: backend
