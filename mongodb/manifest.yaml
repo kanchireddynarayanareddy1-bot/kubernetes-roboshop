@@ -36,6 +36,6 @@ spec:
     environment: dev
     tier: db
   ports:
-    - protocol: TCP
-      port: 27017
-      target: 27017  
+  - protocol: TCP
+    port: 27017
+    targetPort: 27017  
