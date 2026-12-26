@@ -14,16 +14,16 @@ spec:
       project: roboshop
       environment: dev
       tier: db
-    template:
-      metadata:
-        labels:
-          project: roboshop
-          environment: dev
-          tier: db
-      spec:
-        containers:
-        - name: mongodb
-          image: narayanareddy2026/mongodb
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        environment: dev
+        tier: db
+    spec:
+      containers:
+      - name: mongodb
+        image: narayanareddy2026/mongodb
 ---
 apiVersion: v1
 kind: Service
@@ -36,6 +36,6 @@ spec:
     environment: dev
     tier: db
   ports:
-  - protocol: tcp
-    port: 27017
-    target: 27017  
+    - protocol: TCP
+      port: 27017
+      target: 27017  
