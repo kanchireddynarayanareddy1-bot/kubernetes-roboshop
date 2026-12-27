@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: configmap-demo
+  name: catalogue
   namespace: roboshop
 data:
   MONGO: "true"
@@ -34,6 +34,9 @@ spec:
         - name: catalogue
           image: narayanareddy2026/catalogue:v1
           imagePullPolicy: Always
+          envFrom:
+          - configMapRef:
+              name: catalogue
           ports:
             - name: liveness-port
               containerPort: 8080
