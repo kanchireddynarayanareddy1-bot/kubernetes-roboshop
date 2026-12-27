@@ -14,17 +14,17 @@ spec:
       project: roboshop
       environment: dev
       tier: db
-    template:
-      metadata:
-        labels:
-          project: roboshop
-          environment: dev
-          tier: db
-      spec:
-        containers:
-        - name: redis
-          image: redis:7
-          imagePulling: Always
+  template:
+    metadata:
+      labels:
+        project: roboshop
+        environment: dev
+        tier: db
+    spec:
+      containers:
+      - name: redis
+        image: redis:7
+        imagePulling: Always
 ---
 apiVersion: v1  
 kind: Service
