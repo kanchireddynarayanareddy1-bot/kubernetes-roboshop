@@ -10,7 +10,7 @@ data:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: catalouge
+  name: catalogue
   namespace: roboshop
   labels:
     project: roboshop
@@ -31,8 +31,8 @@ spec:
           tier: backend
       spec:
         containers:
-        - name: catalouge
-          image: narayanareddy2026/catalouge:v1
+        - name: catalogue
+          image: narayanareddy2026/catalogue:v1
           imagePullPolicy: Always
           ports:
             - name: liveness-port
