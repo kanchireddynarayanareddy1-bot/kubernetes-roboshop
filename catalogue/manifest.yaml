@@ -32,7 +32,7 @@ spec:
       spec:
         containers:
         - name: catalouge
-          image: narayanareddy2026/catalouge
+          image: narayanareddy2026/catalouge:v1
           imagePullPolicy: Always
           ports:
             - name: liveness-port
