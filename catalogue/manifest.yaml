@@ -1,3 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: configmap-demo
+data:
+  MONGO: "true"
+  MONGO_URL: "mongodb://mongodb:27017/catalogue"
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -24,6 +32,22 @@ spec:
         containers:
         - name: catalouge
           image: narayanareddy2026/catalouge
+          imagePullPolicy: Always
+        ports:
+        - name: liveness-port
+          containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: liveness-port
+          failureThreshold: 1
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: liveness-port
+          failureThreshold: 1
+          periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
