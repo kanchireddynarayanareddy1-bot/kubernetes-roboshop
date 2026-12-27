@@ -2,6 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: configmap-demo
+  namespace: roboshop
 data:
   MONGO: "true"
   MONGO_URL: "mongodb://mongodb:27017/catalogue"
@@ -36,18 +37,18 @@ spec:
           ports:
             - name: liveness-port
               containerPort: 8080
-              readinessProbe:
-                httpGet:
-                  path: /health
-                  port: liveness-port
-                failureThreshold: 1
-                periodSeconds: 10
-              livenessProbe:
-                httpGet:
-                  path: /health
-                  port: liveness-port
-                failureThreshold: 1
-                periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: liveness-port
+            failureThreshold: 1
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: liveness-port
+            failureThreshold: 1
+            periodSeconds: 10
 ---
 apiVersion: v1
 kind: Service
