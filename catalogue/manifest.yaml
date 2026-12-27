@@ -60,6 +60,6 @@ spec:
       environment: dev
       tier: backend
   ports:
-    protocol: tcp
+    protocol: TCP
     port: 8080
     targetPort: 8080
