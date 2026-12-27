@@ -24,7 +24,7 @@ spec:
       containers:
       - name: redis
         image: redis:7
-        imagePulling: Always
+        imagePullPolicy: Always
         readinessProbe:
           tcpSocket:
             port: 6379
