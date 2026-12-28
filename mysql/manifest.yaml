@@ -33,7 +33,7 @@ spec:
         livenessProbe:
           tcpSocket:
             port: 3306 
-          initialDelaySeconds: 5
+          initialDelaySeconds: 15
           periodSeconds: 55  
 ---
 apiVersion: v1  
