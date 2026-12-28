@@ -4,7 +4,7 @@ metadata:
   name: frontend
   namespace: roboshop
 data:
-  nginx.conf: 
+  nginx.conf: |
     user nginx;
     worker_processes auto;
     error_log /var/log/nginx/error.log notice;
@@ -110,6 +110,15 @@ spec:
               port: liveness-port
             failureThreshold: 1
             periodSeconds: 10
+          volumeMounts:
+          - name: nginx-config
+            mountPath: /etc/nginx/nginx.conf
+            subPath: nginx.conf
+        volumes:
+        - name: nginx-config
+          configMap:
+            name: frontend  
+
 ---
 apiVersion: v1
 kind: Service
