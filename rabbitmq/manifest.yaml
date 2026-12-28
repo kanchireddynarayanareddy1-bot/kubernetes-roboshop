@@ -38,8 +38,8 @@ spec:
         livenessProbe:
           tcpSocket:
             port: 5672  
-          initialDelaySeconds: 5
-          periodSeconds: 5  
+          initialDelaySeconds: 15
+          periodSeconds: 20  
 ---
 apiVersion: v1  
 kind: Service
