@@ -97,16 +97,16 @@ spec:
           imagePullPolicy: Always
           ports:
             - name: liveness-port
-              containerPort: 80
+              containerPort: 8080
           readinessProbe:
             httpGet:
-              path: /health
+              path: /
               port: liveness-port
             failureThreshold: 1
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /health
+              path: /
               port: liveness-port
             failureThreshold: 1
             periodSeconds: 10
@@ -134,4 +134,4 @@ spec:
   ports:
   - protocol: TCP
     port: 80
-    targetPort: 80
+    targetPort: 8080
