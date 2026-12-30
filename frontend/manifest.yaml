@@ -109,7 +109,7 @@ spec:
               path: /
               port: liveness-port
             failureThreshold: 1
-            periodSeconds: 10
+            periodSeconds: 15
           volumeMounts:
           - name: nginx-config
             mountPath: /etc/nginx/nginx.conf
@@ -134,4 +134,4 @@ spec:
   ports:
   - protocol: TCP
     port: 80
-    targetPort: 8080
+    targetPort: 80
